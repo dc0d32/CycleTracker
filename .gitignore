@@ -1,0 +1,36 @@
+# System Files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# .NET / Backend
+backend/bin/
+backend/obj/
+backend/.vs/
+backend/*.user
+backend/*.pdb
+backend/*.cache
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Docker
+docker-compose.override.yml
+
+# env
+*.env
+
+# node build and packages
+**/node_modules/
