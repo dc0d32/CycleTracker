@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Backend (API)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/backend/bin/Debug/net9.0/CycleTracker.API.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/backend",
+            "stopAtEntry": false,
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "ASPNETCORE_URLS": "http://0.0.0.0:8081"
+            }
+        },
+        {
+            "name": "Frontend (Vite)",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "dev"
+            ],
+            "cwd": "${workspaceFolder}/frontend",
+            "console": "integratedTerminal",            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "Local:\\s+(http://\\S+)",
+                "uriFormat": "%s"
+            },            "env": {
+                "VITE_API_URL": "http://localhost:8081/api",
+                "VITE_USE_MOCK_AUTH": "true"
+            }
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Full Stack",
+            "configurations": ["Backend (API)", "Frontend (Vite)"]
+        }
+    ]
+}

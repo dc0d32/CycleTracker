@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://+:8081
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Data Source=/data/cycletracker.db
+      - Authentication__Authority=${OIDC_ISSUER}
+      - Authentication__Audience=${OIDC_AUDIENCE}
+      - Authentication__UseMockAuth=${USE_MOCK_AUTH:-false}
+    volumes:
+      - cycle_data:/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Frontend talks to backend via internal docker network
+        - VITE_API_URL=/api
+        - VITE_AUTHORITY=${OIDC_ISSUER}
+        - VITE_CLIENT_ID=${OIDC_CLIENT_ID}
+        - VITE_USE_MOCK_AUTH=${USE_MOCK_AUTH:-false}
+    ports:
+      - "5001:8080"
+    depends_on:
+      - backend
+
+volumes:
+  cycle_data:

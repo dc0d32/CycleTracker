@@ -1,0 +1,753 @@
+#root {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  #root {
+    padding: 1rem;
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header Bar */
+.header-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-bar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+@media (max-width: 400px) {
+  .header-bar h1 {
+    font-size: 1.25rem;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 400px) {
+  .header-actions {
+    gap: 4px;
+  }
+}
+
+.user-name {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .user-name {
+    display: none;
+  }
+}
+
+.icon-button {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  line-height: 1;
+}
+
+.icon-button:hover {
+  background: #f0f0f0;
+}
+
+.logout-button {
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 400px) {
+  .logout-button {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+.logout-button:hover {
+  background: #eee;
+  border-color: #ccc;
+}
+
+.prediction-banner {
+  background-color: #fff3e0;
+  color: #e65100;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 0 0 1.5rem 0;
+  font-size: 0.95rem;
+  border-left: 4px solid #ff9800;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 400px) {
+  .prediction-banner {
+    padding: 10px 12px;
+    font-size: 0.875rem;
+  }
+}
+
+.calendar-wrapper {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* Calendar Base Styles */
+.react-calendar {
+  width: 100% !important;
+  max-width: 100%;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+@media (max-width: 400px) {
+  .react-calendar {
+    padding: 10px;
+    border-radius: 8px;
+  }
+}
+
+/* Navigation (Month/Year header) */
+.react-calendar__navigation {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.react-calendar__navigation button {
+  min-width: 44px;
+  background: none;
+  border: none;
+  padding: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  border-radius: 8px;
+}
+
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+  background-color: #f0f0f0;
+}
+
+.react-calendar__navigation button:disabled {
+  background-color: transparent;
+  color: #ccc;
+}
+
+.react-calendar__navigation__label {
+  flex-grow: 1;
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+  color: #1a1a1a !important;
+}
+
+/* Weekday labels */
+.react-calendar__month-view__weekdays {
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #666;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 8px;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+  padding: 8px;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+/* Day tiles */
+.react-calendar__tile {
+  padding: 12px 8px;
+  background: none;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  border-radius: 8px;
+  border: none;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 400px) {
+  .react-calendar__tile {
+    padding: 8px 4px;
+    font-size: 0.85rem;
+  }
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background-color: #f5f5f5;
+}
+
+.react-calendar__tile--now {
+  background: #e3f2fd !important;
+  color: #1565c0 !important;
+  font-weight: 700;
+}
+
+.react-calendar__tile--now:enabled:hover,
+.react-calendar__tile--now:enabled:focus {
+  background: #bbdefb !important;
+}
+
+.react-calendar__tile--active {
+  background: #1976d2 !important;
+  color: white !important;
+}
+
+.react-calendar__tile--active:enabled:hover,
+.react-calendar__tile--active:enabled:focus {
+  background: #1565c0 !important;
+}
+
+/* Neighboring month days */
+.react-calendar__month-view__days__day--neighboringMonth {
+  color: #bbb;
+}
+
+/* Weekend styling */
+.react-calendar__month-view__days__day--weekend {
+  color: #d32f2f;
+}
+
+/* Flow days - period tracking */
+.flow-day {
+  position: relative;
+  font-weight: 600;
+}
+
+.flow-day::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.flow-1 {
+  background-color: #fff8e1 !important;
+  color: #6d4c41 !important;
+}
+.flow-1::after {
+  background-color: #d7ccc8;
+}
+
+.flow-2 {
+  background-color: #fce4ec !important;
+  color: #880e4f !important;
+}
+.flow-2::after {
+  background-color: #f48fb1;
+}
+
+.flow-3 {
+  background-color: #f8bbd9 !important;
+  color: #880e4f !important;
+}
+.flow-3::after {
+  background-color: #ec407a;
+}
+
+.flow-4 {
+  background-color: #f06292 !important;
+  color: #fff !important;
+}
+.flow-4::after {
+  background-color: #c2185b;
+}
+
+/* Prediction days */
+.prediction-day {
+  position: relative;
+  color: #c2185b !important;
+  font-weight: 600;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(236, 64, 122, 0.15) 3px,
+    rgba(236, 64, 122, 0.15) 6px
+  ) !important;
+  border: 2px solid #f48fb1 !important;
+  border-radius: 8px;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.modal {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  color: #333;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 400px) {
+  .modal {
+    padding: 16px;
+    border-radius: 8px;
+  }
+}
+
+.modal h2 {
+  margin: 0 0 20px 0;
+  color: #1a1a1a;
+  font-size: 1.25rem;
+}
+
+/* Error dialog */
+.error-dialog {
+  text-align: center;
+}
+
+.error-dialog-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  background: #ffebee;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+.error-dialog h3 {
+  margin: 0 0 8px 0;
+  color: #d32f2f;
+  font-size: 1.25rem;
+}
+
+.error-dialog p {
+  margin: 0 0 20px 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.error-dialog .actions {
+  justify-content: center;
+}
+
+.error-dialog .actions button {
+  background: #d32f2f;
+  color: white;
+  border: none;
+}
+
+.error-dialog .actions button:hover {
+  background: #b71c1c;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.flow-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.flow-options button {
+  flex: 1 1 auto;
+  min-width: 70px;
+  padding: 10px 8px;
+  border: 2px solid #e0e0e0;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+@media (max-width: 400px) {
+  .flow-options button {
+    min-width: 60px;
+    padding: 8px 6px;
+    font-size: 0.8rem;
+  }
+}
+
+.flow-options button:hover {
+  border-color: #f06292;
+  background: #fce4ec;
+}
+
+.flow-options button.selected {
+  background-color: #ec407a;
+  color: white;
+  border-color: #ec407a;
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  padding: 12px;
+  margin-top: 8px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.actions button {
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.actions button:first-child {
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.actions button:last-child {
+  background: #ec407a;
+  color: white;
+  border: none;
+}
+
+.actions button:last-child:hover {
+  background: #d81b60;
+}
+
+/* Login container */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 24px;
+}
+
+.login-container h1 {
+  color: #333;
+  margin: 0;
+}
+
+.login-container button {
+  background: #ec407a;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.login-container button:hover {
+  background: #d81b60;
+}
+
+/* Loading container */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* Error container */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 24px;
+}
+
+.error-container h1 {
+  color: #333;
+  margin: 0;
+}
+
+.error-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 3rem;
+}
+
+.error-message p {
+  margin: 0;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.error-message button {
+  background: #ec407a;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.error-message button:hover {
+  background: #d81b60;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
+
+body.dark-mode .header-bar {
+  border-bottom-color: #333;
+}
+
+body.dark-mode .header-bar h1 {
+  color: #e0e0e0;
+}
+
+body.dark-mode .user-name {
+  color: #aaa;
+}
+
+body.dark-mode .icon-button:hover {
+  background: #333;
+}
+
+body.dark-mode .logout-button {
+  background: #2a2a2a;
+  color: #ccc;
+  border-color: #444;
+}
+
+body.dark-mode .logout-button:hover {
+  background: #333;
+  border-color: #555;
+}
+
+body.dark-mode .prediction-banner {
+  background-color: #2a2215;
+  color: #ffb74d;
+  border-left-color: #ff9800;
+}
+
+body.dark-mode .react-calendar {
+  background: #242424;
+  border-color: #333;
+}
+
+body.dark-mode .react-calendar__navigation button {
+  color: #e0e0e0;
+}
+
+body.dark-mode .react-calendar__navigation button:enabled:hover,
+body.dark-mode .react-calendar__navigation button:enabled:focus {
+  background-color: #333;
+}
+
+body.dark-mode .react-calendar__navigation__label {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .react-calendar__month-view__weekdays {
+  color: #999;
+  border-bottom-color: #333;
+}
+
+body.dark-mode .react-calendar__tile {
+  color: #e0e0e0;
+}
+
+body.dark-mode .react-calendar__tile:enabled:hover,
+body.dark-mode .react-calendar__tile:enabled:focus {
+  background-color: #333;
+}
+
+body.dark-mode .react-calendar__tile--now {
+  background: #1e3a5f !important;
+  color: #64b5f6 !important;
+}
+
+body.dark-mode .react-calendar__tile--active {
+  background: #1976d2 !important;
+  color: white !important;
+}
+
+body.dark-mode .react-calendar__month-view__days__day--neighboringMonth {
+  color: #555;
+}
+
+body.dark-mode .react-calendar__month-view__days__day--weekend {
+  color: #ef5350;
+}
+
+body.dark-mode .modal {
+  background: #242424;
+  color: #e0e0e0;
+}
+
+body.dark-mode .modal h3 {
+  color: #e0e0e0;
+}
+
+body.dark-mode .form-group label {
+  color: #ccc;
+}
+
+body.dark-mode .flow-options button {
+  background: #2a2a2a;
+  color: #e0e0e0;
+  border-color: #444;
+}
+
+body.dark-mode .flow-options button:hover {
+  background: #333;
+  border-color: #f06292;
+}
+
+body.dark-mode .flow-options button.selected {
+  background-color: #ec407a;
+  color: white;
+  border-color: #ec407a;
+}
+
+body.dark-mode textarea {
+  background: #2a2a2a;
+  color: #e0e0e0;
+  border-color: #444;
+}
+
+body.dark-mode textarea:focus {
+  border-color: #1976d2;
+}
+
+body.dark-mode .actions button:first-child {
+  background: #2a2a2a;
+  color: #ccc;
+  border-color: #444;
+}
+
+body.dark-mode .login-container h1,
+body.dark-mode .error-container h1 {
+  color: #e0e0e0;
+}
+
+body.dark-mode .error-message {
+  background: #242424;
+  border-color: #333;
+}
+
+body.dark-mode .error-message p {
+  color: #aaa;
+}
+
+body.dark-mode .loading-container {
+  color: #aaa;
+}
