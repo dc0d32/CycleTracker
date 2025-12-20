@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   backend:
     build:
@@ -13,7 +11,7 @@ services:
       - Authentication__Audience=${OIDC_AUDIENCE}
       - Authentication__UseMockAuth=${USE_MOCK_AUTH:-false}
     volumes:
-      - cycle_data:/data
+      - ./cycle_data:/data
 
   frontend:
     build:
@@ -25,10 +23,12 @@ services:
         - VITE_AUTHORITY=${OIDC_ISSUER}
         - VITE_CLIENT_ID=${OIDC_CLIENT_ID}
         - VITE_USE_MOCK_AUTH=${USE_MOCK_AUTH:-false}
+    environment:
+      # Runtime env vars for nginx template (envsubst)
+      - OIDC_BASE_URL=${OIDC_BASE_URL}
+      - OIDC_HOST=${OIDC_HOST}
     ports:
-      - "5001:8080"
+      - "3907:8080"
     depends_on:
       - backend
 
-volumes:
-  cycle_data:

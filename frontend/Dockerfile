@@ -1,4 +1,4 @@
-FROM node:18 AS build
+FROM node:22 AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
@@ -15,6 +15,8 @@ RUN npm run build
 
 FROM nginx:alpine
 COPY --from=build /app/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 EXPOSE 8080
-CMD ["nginx", "-g", "daemon off;"]
+# nginx:alpine automatically processes templates in /etc/nginx/templates/ on startup
+# using envsubst, substituting only variables defined in NGINX_ENVSUBST_TEMPLATE_SUFFIX
+CMD ["/bin/sh", "-c", "envsubst '${OIDC_BASE_URL} ${OIDC_HOST}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"]
