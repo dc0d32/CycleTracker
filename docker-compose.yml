@@ -12,6 +12,7 @@ services:
       - Authentication__UseMockAuth=${USE_MOCK_AUTH:-false}
     volumes:
       - ./cycle_data:/data
+    restart: unless-stopped
 
   frontend:
     build:
@@ -31,4 +32,5 @@ services:
       - "3907:8080"
     depends_on:
       - backend
+    restart: unless-stopped
 
